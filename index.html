@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NewsHub - Live India News</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="top-nav">
+    <div class="logo" onclick="location.reload()">
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/3124/3124110.png"
+        class="logo-img"
+        alt="NewsHub logo"
+      />
+      <span class="logo-text">NewsHub</span>
+    </div>
+
+    <div class="nav-right">
+      <span class="nav-item">Today • <span id="todayDate"></span></span>
+
+      <button id="themeToggle" class="theme-toggle">🌙 Dark</button>
+
+      <div class="user-pill">
+        <span class="user-avatar">A</span>
+        <span class="user-name">Guest</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3 class="sidebar-title">Categories</h3>
+      <ul id="categoryList">
+        <li data-category="Technology" class="active">Technology <span class="arrow">›</span></li>
+        <li data-category="Business">Business <span class="arrow">›</span></li>
+        <li data-category="Health">Health <span class="arrow">›</span></li>
+        <li data-category="Science">Science <span class="arrow">›</span></li>
+        <li data-category="Politics">Politics <span class="arrow">›</span></li>
+        <li data-category="Entertainment">Entertainment <span class="arrow">›</span></li>
+        <li data-category="Sports">Sports <span class="arrow">›</span></li>
+        <li data-category="World">World <span class="arrow">›</span></li>
+        <li data-category="Environment">Environment <span class="arrow">›</span></li>
+      </ul>
+
+      <!-- Markets widget (NEW) -->
+      <section class="markets-widget">
+        <div class="markets-header">
+          <h4>Markets Today</h4>
+          <span class="markets-sub">Sensex · Nifty · USD / INR</span>
+        </div>
+
+        <!-- Running ticker line -->
+        <div class="markets-ticker">
+          <div class="ticker-inner" id="tickerInner">
+            <!-- text filled by JS -->
+          </div>
+        </div>
+
+        <!-- Mini rows -->
+        <div class="markets-list">
+          <div class="market-row">
+            <div class="market-label">
+              <span class="dot sensex-dot"></span>
+              <span>Sensex</span>
+            </div>
+            <div class="market-value" id="sensexValue">–</div>
+            <div class="market-change" id="sensexChange">–</div>
+          </div>
+
+          <div class="market-row">
+            <div class="market-label">
+              <span class="dot nifty-dot"></span>
+              <span>Nifty 50</span>
+            </div>
+            <div class="market-value" id="niftyValue">–</div>
+            <div class="market-change" id="niftyChange">–</div>
+          </div>
+
+          <div class="market-row">
+            <div class="market-label">
+              <span class="dot usd-dot"></span>
+              <span>USD / INR</span>
+            </div>
+            <div class="market-value" id="usdValue">–</div>
+            <div class="market-change" id="usdChange">–</div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Content -->
+    <section class="content">
+      <!-- Search -->
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="text" placeholder="Search news in loaded results..." />
+        </div>
+        <div class="filter-info">
+          <span id="resultsCount">0 articles</span>
+        </div>
+      </div>
+
+      <!-- Daily Facts -->
+      <section class="facts">
+        <div class="facts-header">
+          <div class="facts-title">
+            <span class="fact-icon">💡</span>
+            <h2>Daily Facts</h2>
+          </div>
+          <div class="facts-tabs">
+            <button class="tab-btn active" data-tab="current">Current</button>
+            <button class="tab-btn" data-tab="saved">Saved (<span id="savedFactCount">0</span>)</button>
+          </div>
+        </div>
+
+        <div id="currentFactView" class="fact-view">
+          <p id="factText">Loading fact...</p>
+          <div class="fact-buttons">
+            <button id="prevFactBtn" class="secondary">◀ Prev</button>
+            <button id="saveFactBtn" class="primary">💾 Save</button>
+            <button id="nextFactBtn" class="secondary">Next ▶</button>
+          </div>
+        </div>
+
+        <div id="savedFactView" class="fact-view hidden">
+          <ul id="savedFactsList" class="saved-facts"></ul>
+          <p id="noSavedFactsMsg" class="empty-msg">No saved facts yet!</p>
+        </div>
+      </section>
+
+      <!-- Quick Summary of the Day -->
+      <section class="summary-card">
+        <div class="summary-header">
+          <h2>Quick Summary of the Day</h2>
+          <span class="summary-date" id="summaryDate"></span>
+        </div>
+        <p id="summaryText">
+          Waiting for headlines... scroll a bit to load today’s top stories.
+        </p>
+      </section>
+
+      <!-- Latest News -->
+      <div class="section-heading">
+        <h2>Latest India News</h2>
+        <span class="sub-label">Powered by Google News (GNews API)</span>
+      </div>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Loading news...</span>
+      </div>
+
+      <section id="newsContainer" class="news-container"></section>
+
+      <!-- Infinite scroll sentinel -->
+      <div id="scrollSentinel" class="scroll-sentinel"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Made by Anuj • Live Data from GNews API</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
